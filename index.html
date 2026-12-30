@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101619" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; font-src 'self' data:; form-action 'self'; base-uri 'self'; object-src 'none'"
+    />
+    <meta
+      name="description"
+      content="JoTech verbindet FileVault, Finanztracker und Productivity App in einem zentralen Softwarekonto."
+    />
+    <title>JoTech — Dein Software-Ökosystem</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">Zum Inhalt springen</a>
+    <div id="site-header"></div>
+    <main id="view" tabindex="-1"></main>
+    <div id="site-footer"></div>
+
+    <dialog class="overlay-dialog" id="command-dialog" aria-labelledby="command-title">
+      <div class="command-panel">
+        <div class="command-search">
+          <span class="command-search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" id="command-title" for="command-input">Plattform durchsuchen</label>
+          <input id="command-input" type="search" placeholder="Seite oder Produkt suchen …" autocomplete="off" />
+          <button class="icon-button" type="button" data-close-dialog="command-dialog" aria-label="Schließen">Esc</button>
+        </div>
+        <div id="command-results" class="command-results"></div>
+        <div class="command-hint"><span>↑ ↓ auswählen</span><span>↵ öffnen</span></div>
+      </div>
+    </dialog>
+
+    <dialog class="overlay-dialog side-dialog" id="notifications-dialog" aria-labelledby="notifications-title">
+      <div class="side-dialog-head">
+        <div><p class="eyebrow">KONTO</p><h2 id="notifications-title">Aktivitäten</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="notifications-dialog" aria-label="Schließen">×</button>
+      </div>
+      <div id="notification-list" class="notification-list"></div>
+    </dialog>
+
+    <dialog class="overlay-dialog" id="launcher-dialog" aria-labelledby="launcher-title">
+      <div class="launcher-panel">
+        <div class="side-dialog-head">
+          <div><p class="eyebrow">DEIN ÖKOSYSTEM</p><h2 id="launcher-title">App Launcher</h2></div>
+          <button class="icon-button" type="button" data-close-dialog="launcher-dialog" aria-label="Schließen">×</button>
+        </div>
+        <div id="launcher-grid" class="launcher-grid"></div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/firebase-config.js"></script>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

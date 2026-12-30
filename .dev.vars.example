@@ -1,0 +1,15 @@
+# Firebase Web API key for server-side token lookup (public project identifier,
+# still configured explicitly so development and production use the same project).
+FIREBASE_API_KEY=replace-with-the-api-key-from-public/firebase-config.js
+
+# Stripe test mode only. Keep these out of git and never use an sk_live_ key.
+STRIPE_SECRET_KEY=sk_test_replace_me
+STRIPE_WEBHOOK_SECRET=whsec_replace_me
+
+# Create Stripe test prices first. No price amount is defined in this project.
+STRIPE_PRICE_STARTER=price_replace_me
+STRIPE_PRICE_PROFESSIONAL=price_replace_me
+STRIPE_PRICE_BUSINESS=price_replace_me
+
+# After `cf d1 create`, set the returned UUID before deployment.
+# CF_D1_DATABASE_ID=00000000-0000-0000-0000-000000000000
